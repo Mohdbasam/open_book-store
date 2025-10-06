@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Old Books Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Orders Container */
+        .orders-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .orders-container h1 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Order Card */
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .order-header {
+            background-color: #f8f9fa;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .order-body {
+            display: flex;
+            padding: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        .book-image {
+            width: 90px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .book-details {
+            flex-grow: 1;
+        }
+
+        .book-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .book-details p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .order-status {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .status-processing { background-color: #f39c12; } /* Orange */
+        .status-shipped { background-color: #3498db; } /* Blue */
+        .status-delivered { background-color: #2ecc71; } /* Green */
+        .status-cancelled { background-color: #e74c3c; } /* Red */
+
+        .track-btn {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid #667eea;
+            color: #667eea;
+            background: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .track-btn:hover {
+            background-color: #667eea;
+            color: white;
+        }
+
+        /* Empty State */
+        .no-orders {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .no-orders p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .shop-now-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Tracking Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.visible .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .close-btn {
+            font-size: 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .tracking-info p {
+            margin-bottom: 0.5rem;
+        }
+        .tracking-info strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">📚 Old Books Online</div>
+            <nav>
+                <a href="/books">Browse Books</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="orders-container">
+        <h1>My Orders</h1>
+
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <div>
+                    <strong>Order ID:</strong> #{{ order.id|stringformat:"06d" }}
+                </div>
+                <div>
+                    <strong>Placed on:</strong> {{ order.order_date|date:"F j, Y" }}
+                </div>
+            </div>
+            <div class="order-body">
+
+                {% if order.book.image %}
+                    <img src="{{ order.book.image.url }}" alt="{{ order.book.title }}" class="book-image">
+                {% else %}
+                    <img src="https://via.placeholder.com/90x120/6c757d/ffffff?text=No+Image" alt="No Image Available" class="book-image">
+                {% endif %}
+                <div class="book-details">
+                    <h3>{{ order.book.title }}</h3>
+                    <p>by {{ order.book.author }}</p>
+                    <p><strong>Price:</strong> ₹{{ order.book.price }}</p>
+                </div>
+                <div class="order-status">
+                    <span class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span>
+                    <button class="track-btn"
+                            data-order-id="{{ order.id|stringformat:'06d' }}"
+                            data-status="{{ order.status }}"
+                            data-tracking-id="{{ order.tracking_id|default:'Not available' }}">
+                        Track Order
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <div class="no-orders">
+                <p>You haven't placed any orders yet.</p>
+                <a href="/books" class="shop-now-btn">Shop Now</a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="modal-overlay" id="trackingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tracking Details</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="tracking-info">
+                <p><strong>Order ID:</strong> <span id="modalOrderId"></span></p>
+                <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+                <p><strong>Tracking ID:</strong> <span id="modalTrackingId"></span></p>
+                <hr style="margin: 1rem 0;">
+                <p id="modalMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const trackingModal = document.getElementById('trackingModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const trackButtons = document.querySelectorAll('.track-btn');
+
+        const trackingMessages = {
+            'Processing': 'Your order is being processed and will be shipped soon.',
+            'Shipped': 'Your order has been shipped and is on its way to you.',
+            'Delivered': 'Your order was successfully delivered. Thank you for shopping with us!',
+            'Cancelled': 'This order has been cancelled.'
+        };
+
+        trackButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const orderId = button.dataset.orderId;
+                const status = button.dataset.status;
+                const trackingId = button.dataset.trackingId;
+
+                document.getElementById('modalOrderId').textContent = '#' + orderId;
+                document.getElementById('modalStatus').textContent = status;
+                document.getElementById('modalTrackingId').textContent = trackingId;
+                document.getElementById('modalMessage').textContent = trackingMessages[status] || 'No tracking updates available yet.';
+
+                trackingModal.classList.add('visible');
+            });
+        });
+
+        function closeModal() {
+            trackingModal.classList.remove('visible');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+
+        trackingModal.addEventListener('click', (event) => {
+            if (event.target === trackingModal) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>

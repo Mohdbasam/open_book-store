@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - Old Books Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Confirmation Card */
+        .confirmation-card {
+            background: white;
+            padding: 3rem 4rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            color: #2ecc71; /* Green color for success */
+        }
+
+        .confirmation-card h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .confirmation-card p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .order-id {
+            background-color: #ecf0f1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-block;
+            font-weight: 500;
+            color: #34495e;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-secondary:hover {
+            background-color: #dde4e7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confirmation-card">
+        <div class="success-icon">
+            ✅
+        </div>
+        <h1>Order Placed Successfully!</h1>
+        <p>
+            Thank you for your purchase. A confirmation email with your order details has been sent to your registered email address.
+        </p>
+
+        <p class="order-id">
+            Your Order ID: #{{ order.id|stringformat:"06d"|default:'001234' }}
+        </p>
+
+        <div class="cta-buttons">
+            <a href="/books" class="btn btn-secondary">Continue Shopping</a>
+            <a href="{% url 'my_orders' %}" class="btn btn-primary">View My Orders</a>
+        </div>
+    </div>
+
+</body>
+</html>

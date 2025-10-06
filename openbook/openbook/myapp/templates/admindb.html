@@ -1,0 +1,33 @@
+{% extends 'admin_base.html' %}
+{% block title %}Dashboard Overview{% endblock %}
+{% block content %}
+<h1>Dashboard Overview</h1>
+<style>
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .stat-card { background: #fff; border-left: 5px solid; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .stat-card h3 { margin: 0 0 0.5rem 0; font-size: 1rem; color: #6c757d; }
+    .stat-card p { margin: 0; font-size: 2rem; font-weight: bold; }
+    .stat-card-orders { border-color: #007bff; }
+    .stat-card-books { border-color: #fd7e14; }
+    .stat-card-users { border-color: #28a745; }
+    .stat-card-revenue { border-color: #6f42c1; }
+</style>
+<div class="stats-grid">
+    <div class="stat-card stat-card-orders">
+        <h3>Total Orders</h3>
+        <p>{{ order_count }}</p>
+    </div>
+    <div class="stat-card stat-card-books">
+        <h3>Total Books</h3>
+        <p>{{ book_count }}</p>
+    </div>
+    <div class="stat-card stat-card-users">
+        <h3>Total Users</h3>
+        <p>{{ user_count }}</p>
+    </div>
+    <div class="stat-card stat-card-revenue">
+        <h3>Total Revenue</h3>
+        <p>₹{{ total_revenue|floatformat:2 }}</p>
+    </div>
+</div>
+{% endblock %}

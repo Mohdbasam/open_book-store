@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Old Books Market</title>
+    <style>
+        /* Basic Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        /* Main Container for the Contact Page */
+        .contact-container {
+            max-width: 600px; /* Adjusted width as there is less content */
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            opacity: 0; /* Initially hidden for fade-in effect */
+            transform: translateY(20px); /* Initially moved down */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        /* Heading Styles */
+        h1 {
+            color: #2c3e50; /* Dark blue from your original code */
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 3rem;
+        }
+
+        /* Container for the contact details */
+        .contact-info {
+            text-align: left; /* Aligns text inside this box to the left */
+            display: inline-block; /* Allows the box to be centered while keeping text left-aligned */
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item .icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #e74c3c; /* Red accent color */
+            width: 30px; /* Fixed width for alignment */
+            text-align: center;
+        }
+
+        .info-item p {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* This class is added by JavaScript to trigger the animation */
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contact-container" id="contact-section">
+        <h1>Contact Us</h1>
+        <p class="subtitle">You can reach us at the details below.</p>
+
+        <div class="contact-info">
+            <div class="info-item">
+                <span class="icon">📍</span>
+                <p>
+                    Head Office, KVM Building,<br>
+                    Vadakkanchery, Thrissur,<br>
+                    Kerala, 683694
+                </p>
+            </div>
+            <div class="info-item">
+                <span class="icon">📞</span>
+                <p>+91 92589 22264</p>
+            </div>
+            <div class="info-item">
+                <span class="icon">✉️</span>
+                <p>openbook@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript to add a fade-in animation when the page loads.
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const contactSection = document.getElementById('contact-section');
+            setTimeout(() => {
+                contactSection.classList.add('visible');
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>
